@@ -1,5 +1,6 @@
 import { Component } from '@angular/core';
 import { FormBuilder, FormGroup } from '@angular/forms';
+import { Product } from '../product';
 
 @Component({
   selector: 'app-product',
@@ -7,9 +8,10 @@ import { FormBuilder, FormGroup } from '@angular/forms';
   templateUrl: './product.html',
   styleUrl: './product.css',
 })
-export class Product {
+export class ProductComponent {
 
   formGroupProduct: FormGroup;
+  products: Product[] = [];
 
   constructor(private formBuilder: FormBuilder) {
 
@@ -17,8 +19,14 @@ export class Product {
       id: [''],
       name: [''],
       description: [''],
-      price: ['']
+      price: []
     });
 
   }
+
+  save() {
+    this.products.push(this.formGroupProduct.value);
+    this.formGroupProduct.reset();
+  }
+
 }
