@@ -19,7 +19,7 @@ export class ProductComponent {
       id: [''],
       name: [''],
       description: [''],
-      price: []
+      price: ['']
     });
 
   }
