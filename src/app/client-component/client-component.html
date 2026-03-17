@@ -26,7 +26,7 @@
     <button (click)="save()" type="submit" class="btn btn-primary">Salvar</button>
 
   </form>
-  Clientes Cadastrados: {{clients.length}}
+  Total de produtos: {{ clients().length }}
 
 <table class="table">
   <thead>
@@ -38,11 +38,11 @@
     </tr>
   </thead>
   <tbody>
-    <tr *ngFor="let c of clients">
-      <td>{{c.name}}</td>
-      <td>{{c.email}}</td>
-      <td>{{c.cpf}}</td>
-      <td>{{c.phone}}</td>
+    <tr *ngFor="let c of clients()">
+      <td>{{ c.name }}</td>
+      <td>{{ c.email }}</td>
+      <td>{{ c.cpf }}</td>
+      <td>{{ c.phone }}</td>
     </tr>
    </tbody>
 </table>

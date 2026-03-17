@@ -1,6 +1,7 @@
-import { Component } from '@angular/core';
+import { Component, OnInit, signal } from '@angular/core';
 import { FormBuilder, FormGroup } from '@angular/forms';
 import { Product } from '../product';
+import { ProductService } from '../product-service';
 
 @Component({
   selector: 'app-product',
@@ -8,12 +9,12 @@ import { Product } from '../product';
   templateUrl: './product.html',
   styleUrl: './product.css',
 })
-export class ProductComponent {
+export class ProductComponent implements OnInit {
 
   formGroupProduct: FormGroup;
-  products: Product[] = [];
+  products = signal<Product[]>([]);
 
-  constructor(private formBuilder: FormBuilder) {
+  constructor(private formBuilder: FormBuilder, private service: ProductService) {
 
     this.formGroupProduct = formBuilder.group({
       id: [''],
@@ -23,10 +24,25 @@ export class ProductComponent {
     });
 
   }
-
-  save() {
-    this.products.push(this.formGroupProduct.value);
-    this.formGroupProduct.reset();
+  ngOnInit(): void {
+    this.service.getAllProducts().subscribe(
+        {
+            next: json => this.products.set(json)
+        }
+    );
   }
 
+   save(){
+    this.service.save(this.formGroupProduct.value).subscribe(
+     {
+       next: json => {
+          this.products.update(products => [...products, json]);
+          this.formGroupProduct.reset();
+       }
+     }
+    );
+ }
+
 }
+export type { Product };
+
