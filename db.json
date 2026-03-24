@@ -2,57 +2,44 @@
   "products": [
     {
       "id": 1,
-      "name": "Product 1",
-      "price": 10.99,
-      "description": "Description for Product 1"
+      "name": "Pão de Forma",
+      "description": "Sacola de Pão de Forma",
+      "price": "8,99"
     },
     {
       "id": 2,
-      "name": "Product 2",
-      "price": 20.99,
-      "description": "Description for Product 2"
+      "name": "Lasanha Sadia - Bolanhesa",
+      "description": "Caixa de Lasanha Sadia sabor Bolanhesa",
+      "price": "21,99"
     },
     {
       "id": 3,
-      "name": "Product 3",
-      "price": 30.99,
-      "description": "Description for Product 3"
-    },
-    {
-      "id": 4,
-      "name": "Product 4",
-      "description": "Description for Product 4",
-      "price": "40.99"
+      "name": "Refrigerante Fanta Uva",
+      "description": "Garrafa de 2L",
+      "price": "12,99"
     }
   ],
   "clients": [
     {
       "id": 1,
-      "name": "Client 1",
-      "email": "Email of Client 1",
-      "cpf": "CPF of Client 1",
-      "phone": "Phone of Client 1"
+      "name": "João Pedro Cavalcante",
+      "email": "joaopedrocv.ce@gmail.com",
+      "cpf": 61289765285,
+      "phone": 68984268693
     },
     {
       "id": 2,
-      "name": "Client 2",
-      "email": "Email of Client 2",
-      "cpf": "CPF of Client 2",
-      "phone": "Phone of Client 2"
+      "name": "Miguel (Gustavo Francisco)",
+      "email": "gus_francis@email.com",
+      "cpf": 98756712345,
+      "phone": 11957422142
     },
     {
       "id": 3,
-      "name": "Client 3",
-      "email": "Email of Client 3",
-      "cpf": "CPF of Client 3",
-      "phone": "Phone of Client 3"
-    },
-    {
-      "id": 4,
-      "name": "Client 4",
-      "email": "Email of Client 4",
-      "cpf": 123,
-      "phone": 123
+      "name": "Nicolas Yamasita",
+      "email": "nicol_yam@hotmail.com",
+      "cpf": 9876543182,
+      "phone": 11966362917
     }
   ]
 }

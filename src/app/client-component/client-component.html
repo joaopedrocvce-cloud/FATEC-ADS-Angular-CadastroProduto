@@ -23,8 +23,9 @@
       <input formControlName="phone" type="number" class="form-control" id="inputPhone">
     </div>
 
-    <button (click)="save()" type="submit" class="btn btn-primary">Salvar</button>
-
+    <button *ngIf="!isEditing"   type="submit" class="btn btn-primary" (click)="save()">Salvar</button>
+    <button *ngIf="isEditing"   type="submit" class="btn btn-primary"  (click)="update()">Atualizar</button>
+    
   </form>
   Total de produtos: {{ clients().length }}
 
@@ -35,6 +36,8 @@
       <th scope="col">Email</th>
       <th scope="col">CPF</th>
       <th scope="col">Telefone</th>
+      <th scope="col">Remover</th>
+      <th scope="col">Alterar</th>
     </tr>
   </thead>
   <tbody>
@@ -43,6 +46,16 @@
       <td>{{ c.email }}</td>
       <td>{{ c.cpf }}</td>
       <td>{{ c.phone }}</td>
+      <td>
+          <button class="btn btn-danger" (click)="delete(c)"   >
+            Remover
+          </button>
+      </td>
+      <td>
+      <button class="btn btn-secondary"  (click)="onClickUpdate(c)" >
+            Alterar
+      </button>
+      </td>
     </tr>
    </tbody>
 </table>

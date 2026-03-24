@@ -18,4 +18,15 @@ export class ClientService {
   save(client: Client): Observable<Client>{
     return this.http.post<Client>(this.apiUrl, client);
   }
+
+   // HTTP DELETE: http://localhost:3000/clients/6
+  delete(client: Client): Observable<void>{
+    return this.http.delete<void>(`${this.apiUrl}/${client.id}`);
+  }
+  
+   // HTTP PUT: http://localhost:3000/clients/3
+   // HTTP Request body: client
+  update(client: Client): Observable<Client>{
+    return this.http.put<Client>(`${this.apiUrl}/${client.id}`, client);
+  }
 }
