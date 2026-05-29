@@ -7,7 +7,7 @@ import { Client } from './client';
   providedIn: 'root',
 })
 export class ClientService {
-  apiUrl = "http://localhost:3000/clients";
+  apiUrl = "http://localhost:8080/clients";
   
   constructor(private http: HttpClient) { }
 
